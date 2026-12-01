@@ -1,6 +1,6 @@
 # jasRecipe — Release Notes
 
-**Website:** https://recipe.jskrnh.xyz (planned, live after the first Cloudflare deploy) · **Code:** https://github.com/jskrnh/jasRecipe
+**Website:** https://recipe.jskrnh.xyz (planned, live after the first Cloudflare deploy) · **Code:** https://github.com/jskrnh/Recipe
 
 ## v1.0.0 — 2026-12-01
 
