@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>jasRecipe — turn cooking videos into written recipes</title>
+  <meta name="description" content="Free, open-source: paste a TikTok, Instagram, YouTube or recipe-blog link and get a clean written recipe." />
+  <meta name="theme-color" content="#1f6f4a" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" data-nav="home"><img src="/icon.svg" alt="" width="28" height="28" /> jas<b>Recipe</b></a>
+    <nav>
+      <a href="#" data-nav="home">Extract</a>
+      <a href="#" data-nav="library">Library <span id="libCount" class="pill"></span></a>
+      <a href="https://github.com/jskrnh/jasRecipe" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="view">
+      <div class="hero">
+        <h1>Paste a cooking video link.<br /><span>Get the written recipe.</span></h1>
+        <p class="sub">TikTok, Instagram, YouTube, Facebook, Pinterest or any recipe blog. Free and open source, no account.</p>
+        <form id="extractForm" class="bar" autocomplete="off">
+          <input id="urlInput" type="url" inputmode="url" placeholder="https://www.tiktok.com/@chef/video/…" aria-label="Video or recipe link" />
+          <button id="extractBtn" type="submit" class="primary">Extract recipe</button>
+        </form>
+        <div class="alt">
+          <button type="button" class="link" id="pasteToggle">Or paste caption / recipe text</button>
+          <span>·</span>
+          <button type="button" class="link" id="demoBtn">See a demo recipe</button>
+        </div>
+        <form id="textForm" class="textform" hidden>
+          <textarea id="textInput" rows="7" placeholder="Paste the caption, description or the recipe text here…"></textarea>
+          <button type="submit" class="primary">Extract from text</button>
+        </form>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </div>
+      <ul class="how">
+        <li><b>1. Structured data first.</b> Most recipe blogs publish their recipe in a machine-readable format — we read it directly.</li>
+        <li><b>2. Linked recipes.</b> If the creator links their blog in the description, we follow it for exact amounts.</li>
+        <li><b>3. Caption parsing.</b> Ingredients and steps written in the caption are parsed by rules.</li>
+        <li><b>4. Open-source AI, only if needed.</b> Messy captions or transcripts go to an open-weight Llama model.</li>
+      </ul>
+    </section>
+
+    <!-- RECIPE -->
+    <section id="recipe" class="view" hidden>
+      <div id="deck" class="deck" hidden></div>
+      <article id="card" class="card"></article>
+    </section>
+
+    <!-- LIBRARY -->
+    <section id="library" class="view" hidden>
+      <div class="libhead">
+        <h2>Your recipes</h2>
+        <div class="libtools">
+          <input id="libSearch" type="search" placeholder="Search recipes, ingredients, tags…" />
+          <select id="libTag"><option value="">All tags</option></select>
+          <select id="libSort">
+            <option value="new">Newest</option>
+            <option value="az">A–Z</option>
+            <option value="rating">Top rated</option>
+          </select>
+        </div>
+        <div class="libtools">
+          <button id="expJson">Export JSON</button>
+          <button id="expCsv">Export CSV</button>
+          <button id="expBook">Print cookbook</button>
+          <label class="btn">Import JSON<input id="impJson" type="file" accept="application/json" hidden /></label>
+        </div>
+      </div>
+      <div id="libGrid" class="grid"></div>
+      <p id="libEmpty" class="empty" hidden>No saved recipes yet. Extract one and press <b>Save</b>.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>jasRecipe · MIT licensed · Recipes stay in your browser.</span>
+    <span id="aiState"></span>
+  </footer>
+
+  <div id="printArea" class="printonly"></div>
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

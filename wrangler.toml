@@ -1,0 +1,21 @@
+name = "jasrecipe"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# Workers AI — open-weight models (Meta Llama 3.1, M2M100), free daily allowance.
+# Only called when a link has no structured recipe and the caption can't be parsed by rules.
+# Delete this block (or set AI_DISABLED = "true") to run with zero AI.
+[ai]
+binding = "AI"
+
+[vars]
+AI_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast"
+# AI_DISABLED = "true"
+# Use your own open model instead (Ollama, llama.cpp, vLLM…):
+# OPENAI_COMPAT_URL = "https://ollama.example.com/v1"
+# OPENAI_COMPAT_MODEL = "llama3.1:8b"
